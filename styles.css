@@ -1,0 +1,983 @@
+/* ============================================================
+   RECOVERING MEMORIES — Scrollytelling CSS
+   Solo HTML5 + CSS3. Sin JavaScript.
+   ============================================================ */
+
+/* ——— VARIABLES Y RESET ——— */
+:root {
+  --color-bg: #f5f0eb;
+  --color-bg-dark: #1c1917;
+  --color-text: #2c2c2c;
+  --color-text-light: #4a4a4a;       /* 8.2:1 sobre #f5f0eb — AAA ✓ */
+  --color-accent: #654d30;            /* 7:1 sobre #f5f0eb — AAA ✓ */
+  --color-accent-hover: #4a3720;
+  --color-white: #fff;
+  --color-border: #c4b8a8;
+  --color-nav-bg: #2c2420;
+  --color-nav-text: #f0e8de;         /* 12:1 sobre #2c2420 — AAA ✓ */
+  --sidebar-width: 240px;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition-speed: 0.3s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+  overflow-x: hidden;
+}
+
+/* ——— SISTEMA DE TEMAS (3 capas) ———
+   a) @media (prefers-color-scheme: dark) → automático según sistema
+   b) html:has(#theme-light:checked) → fuerza modo claro
+   c) html:has(#theme-dark:checked) → fuerza modo oscuro
+   ——————————————————————————————————— */
+
+/* Capa A: auto según preferencia del sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-light:checked)) {
+    --color-bg: #1a1816;
+    --color-bg-dark: #1a1816;
+    --color-text: #e8e4e0;
+    --color-text-light: #b5afa9;
+    --color-accent: #c9a87c;
+    --color-accent-hover: #d4b88f;
+    --color-white: #fff;
+    --color-border: #3a3530;
+    --color-nav-bg: #2c2420;
+    --color-nav-text: #f0e8de;
+  }
+}
+
+/* Capa B: fuerza modo claro (anula preferencia del sistema) */
+html:has(#theme-light:checked) {
+  --color-bg: #f5f0eb;
+  --color-bg-dark: #1c1917;
+  --color-text: #2c2c2c;
+  --color-text-light: #4a4a4a;
+  --color-accent: #654d30;
+  --color-accent-hover: #4a3720;
+  --color-white: #fff;
+  --color-border: #c4b8a8;
+  --color-nav-bg: #2c2420;
+  --color-nav-text: #f0e8de;
+}
+
+/* Capa C: fuerza modo oscuro */
+html:has(#theme-dark:checked) {
+  --color-bg: #1a1816;
+  --color-bg-dark: #1a1816;
+  --color-text: #e8e4e0;
+  --color-text-light: #b5afa9;
+  --color-accent: #c9a87c;
+  --color-accent-hover: #d4b88f;
+  --color-white: #fff;
+  --color-border: #3a3530;
+  --color-nav-bg: #2c2420;
+  --color-nav-text: #f0e8de;
+}
+
+/* ——— CONTROL DE TAMAÑO DE FUENTE ——— */
+html:has(#font-sm:checked) { font-size: 87.5%; }
+html:has(#font-md:checked) { font-size: 100%; }
+html:has(#font-lg:checked) { font-size: 112.5%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+}
+
+/* Clase para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   BARRA DE PROGRESO (scroll-driven animation)
+   ============================================================ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1000;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress-bar {
+    animation: progress-fill linear forwards;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ============================================================
+   NAVEGACIÓN LATERAL (SIDEBAR)
+   ============================================================ */
+
+/* Checkbox oculto para toggle mobile */
+.nav-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botón hamburguesa (solo visible en mobile) */
+.nav-hamburger {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1001;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-nav-bg);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-nav-text);
+  transition: var(--transition-speed);
+}
+
+/* Sidebar: controles arriba, nav centrado verticalmente */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--color-nav-bg);
+  padding: 2rem 1rem;
+  z-index: 999;
+  overflow-y: auto;
+  transition: transform var(--transition-speed) ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sidebar ul {
+  list-style: none;
+  width: 100%;
+  margin: auto 0;
+}
+
+.sidebar li {
+  margin-bottom: 0.25rem;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.75rem;
+  color: var(--color-nav-text);
+  text-decoration: none;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: background var(--transition-speed);
+}
+
+.sidebar a::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
+  transition: background var(--transition-speed);
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar a:hover::before,
+.sidebar a:focus-visible::before {
+  background: var(--color-accent);
+}
+
+/* Focus visible global */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+.content {
+  margin-left: var(--sidebar-width);
+  padding: 0 3rem 4rem;
+  overflow-x: hidden;
+}
+
+/* Evitar que imágenes desborden el contenedor */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ——— HERO ——— */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(5.5rem, 6vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--color-text-light);
+  max-width: 600px;
+}
+
+.hero-scroll-hint {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  color: var(--color-text-light);  /* 8.15:1 dark, 7.83:1 light — AAA ✓ */
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Scroll-driven: fade in de las secciones */
+@supports (animation-timeline: view()) {
+  .story,
+  .intro,
+  .reflexion {
+    animation: fade-in-section linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@keyframes fade-in-section {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ——— INTRODUCCIÓN — ocupa todo el ancho ——— */
+.intro {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro h2,
+.reflexion h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+}
+
+.intro p,
+.reflexion p {
+  margin-bottom: 1rem;
+}
+
+/* ============================================================
+   MÓDULO DE HISTORIA (componente reutilizable)
+   ============================================================ */
+.story {
+  padding: 5rem 0 3rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.story-header {
+  margin-bottom: 2rem;
+}
+
+.story-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.story-meta {
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+/* Layout: texto+audio a la izquierda, imagen a la derecha */
+.story-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.story-text p {
+  margin-bottom: 1rem;
+}
+
+.story-text p::first-letter {
+  font-size: 1.5em;
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+}
+
+.story-image {
+  position: relative;
+}
+
+.story-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.story-image img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.image-caption {
+  font-size: 0.8125rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ——— REPRODUCTOR DE AUDIO (dentro del bloque texto) ——— */
+.story-audio {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(139, 111, 78, 0.08);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.audio-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+audio {
+  width: 100%;
+  height: 44px;
+}
+
+/* ============================================================
+   COMPARATIVA DE IMÁGENES — Slider split-view (CSS puro)
+   ============================================================
+   Desktop: 11 zonas invisibles + :has() + clip-path:inset()
+   crean un slider estilo PrimeNG. El hover mueve el divisor.
+   Mobile: cross-fade con toggle (2s transición).
+   ============================================================ */
+
+.comparison {
+  margin: 2.5rem auto;
+  padding: 2rem;
+  max-width: 900px;
+  background: var(--color-bg-dark);
+  border-radius: 8px;
+  color: var(--color-white);
+}
+
+.comparison h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.comparison-instructions {
+  font-size: 0.875rem;
+  color: #b5afa9;                 /* 7.6:1 sobre #1c1917 — AAA ✓ */
+  margin-bottom: 1.25rem;
+}
+
+/* ——— Contenedor de imágenes apiladas ——— */
+.comparison-images {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.comparison-images .img-actual {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.comparison-images .img-ia {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ——— Divisor visual (desktop) ——— */
+.slide-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 3;
+  pointer-events: none;
+  transition: left 0.15s ease, opacity 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+}
+
+.slide-divider span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.1em;
+}
+
+/* Mostrar divisor al hacer hover */
+.comparison-images:hover .slide-divider {
+  opacity: 1;
+}
+
+/* ——— Zonas invisibles de hover ——— */
+.slide-zones {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  z-index: 2;
+  cursor: col-resize;
+}
+
+.slide-zone {
+  flex: 1;
+}
+
+/* ——— Etiquetas bajo la imagen (desktop) ——— */
+.slide-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #b5afa9;
+  margin-top: 0.5rem;
+  padding: 0 0.25rem;
+}
+
+/* ============================================================
+   SLIDER DESKTOP — clip-path con :has() sobre zonas hover
+   ============================================================ */
+@media (min-width: 769px) {
+  /* Base: IA totalmente visible (Recuerdo IA seleccionado) */
+  .comparison-images .img-ia {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.15s ease;
+  }
+
+  /* Toggle: ver solo foto actual */
+  .comparison:has(input[value="actual"]:checked) .comparison-images .img-ia {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Toggle: ver solo recuerdo IA */
+  .comparison:has(input[value="ia"]:checked) .comparison-images .img-ia {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Divider position for toggle states */
+  .comparison:has(input[value="ia"]:checked) .slide-divider { left: 100%; }
+  .comparison:has(input[value="actual"]:checked) .slide-divider { left: 0%; }
+
+  /* ——— Hover de zonas: controla clip-path y posición del divisor ———
+     Zona 1 = extremo izquierdo (0% IA visible)
+     Zona 6 = centro (50% IA visible)
+     Zona 11 = extremo derecho (100% IA visible) */
+  .comparison:has(.slide-zone:nth-child(1):hover) .comparison-images .img-ia  { clip-path: inset(0 100% 0 0); }
+  .comparison:has(.slide-zone:nth-child(2):hover) .comparison-images .img-ia  { clip-path: inset(0 90% 0 0); }
+  .comparison:has(.slide-zone:nth-child(3):hover) .comparison-images .img-ia  { clip-path: inset(0 80% 0 0); }
+  .comparison:has(.slide-zone:nth-child(4):hover) .comparison-images .img-ia  { clip-path: inset(0 70% 0 0); }
+  .comparison:has(.slide-zone:nth-child(5):hover) .comparison-images .img-ia  { clip-path: inset(0 60% 0 0); }
+  .comparison:has(.slide-zone:nth-child(6):hover) .comparison-images .img-ia  { clip-path: inset(0 50% 0 0); }
+  .comparison:has(.slide-zone:nth-child(7):hover) .comparison-images .img-ia  { clip-path: inset(0 40% 0 0); }
+  .comparison:has(.slide-zone:nth-child(8):hover) .comparison-images .img-ia  { clip-path: inset(0 30% 0 0); }
+  .comparison:has(.slide-zone:nth-child(9):hover) .comparison-images .img-ia  { clip-path: inset(0 20% 0 0); }
+  .comparison:has(.slide-zone:nth-child(10):hover) .comparison-images .img-ia { clip-path: inset(0 10% 0 0); }
+  .comparison:has(.slide-zone:nth-child(11):hover) .comparison-images .img-ia { clip-path: inset(0 0% 0 0); }
+
+  /* Posición del divisor según zona hover */
+  .comparison:has(.slide-zone:nth-child(1):hover) .slide-divider  { left: 0%; }
+  .comparison:has(.slide-zone:nth-child(2):hover) .slide-divider  { left: 10%; }
+  .comparison:has(.slide-zone:nth-child(3):hover) .slide-divider  { left: 20%; }
+  .comparison:has(.slide-zone:nth-child(4):hover) .slide-divider  { left: 30%; }
+  .comparison:has(.slide-zone:nth-child(5):hover) .slide-divider  { left: 40%; }
+  .comparison:has(.slide-zone:nth-child(6):hover) .slide-divider  { left: 50%; }
+  .comparison:has(.slide-zone:nth-child(7):hover) .slide-divider  { left: 60%; }
+  .comparison:has(.slide-zone:nth-child(8):hover) .slide-divider  { left: 70%; }
+  .comparison:has(.slide-zone:nth-child(9):hover) .slide-divider  { left: 80%; }
+  .comparison:has(.slide-zone:nth-child(10):hover) .slide-divider { left: 90%; }
+  .comparison:has(.slide-zone:nth-child(11):hover) .slide-divider { left: 100%; }
+}
+
+/* ——— Toggle (siempre visible — botones accesibles + control mobile) ——— */
+.comparison-toggle {
+  display: flex;
+  gap: 0;
+  margin-top: 1rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.comparison-toggle input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.comparison-toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #b5afa9;
+  transition: background var(--transition-speed), color var(--transition-speed);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comparison-toggle input[type="radio"]:checked + label {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.comparison-toggle input[type="radio"]:focus-visible + label {
+  outline: 3px solid var(--color-white);
+  outline-offset: -3px;
+}
+
+/* ============================================================
+   MOBILE — cross-fade con toggle (sin slider)
+   ============================================================ */
+@media (max-width: 768px) {
+  .slide-zones,
+  .slide-divider,
+  .slide-labels {
+    display: none;
+  }
+
+  .comparison-images .img-ia {
+    transition: opacity 2s ease;
+  }
+
+  .comparison:has(input[value="actual"]:checked) .img-ia {
+    opacity: 0;
+  }
+
+  .comparison:has(input[value="ia"]:checked) .img-ia {
+    opacity: 1;
+  }
+
+  .comparison-instructions {
+    display: none;
+  }
+}
+
+/* ============================================================
+   LIGHTBOX (CSS puro con :target) — PANTALLA COMPLETA
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-speed), visibility var(--transition-speed);
+}
+
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  color: white;
+  font-size: 1.75rem;
+  text-decoration: none;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background var(--transition-speed);
+  z-index: 2001;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   REFLEXIÓN FINAL
+   ============================================================ */
+.reflexion {
+  padding: 5rem 0 3rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reflexion h3 {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   CONTROLES DE ACCESIBILIDAD (sidebar)
+   ============================================================ */
+
+/* Ocultar radio buttons */
+.a11y-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Contenedor superior: tema (Claro/Oscuro) */
+.a11y-controls-top {
+  display: flex;
+  gap: 0.25rem;
+  width: 100%;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Contenedor inferior: tamaño de fuente (A− A A+) */
+.a11y-controls-bottom {
+  display: flex;
+  gap: 0.25rem;
+  width: 100%;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Botones de tema y fuente */
+.a11y-theme-btn,
+.a11y-font-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-nav-text);
+  background: transparent;
+  border-radius: 4px;
+  transition: background var(--transition-speed), color var(--transition-speed);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a11y-theme-btn:hover,
+.a11y-font-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Botón seleccionado */
+.a11y-input:checked + .a11y-theme-btn,
+.a11y-input:checked + .a11y-font-btn {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Focus visible */
+.a11y-input:focus-visible + .a11y-theme-btn,
+.a11y-input:focus-visible + .a11y-font-btn {
+  outline: 3px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   DARK MODE — Overrides de componentes
+   ============================================================ */
+
+/* Story-audio en dark mode (forzado) */
+html:has(#theme-dark:checked) .story-audio {
+  background: rgba(201, 168, 124, 0.1);
+  border-color: var(--color-border);
+}
+
+/* Story-image en dark mode (forzado) */
+html:has(#theme-dark:checked) .story-image img:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Botones seleccionados en dark mode: texto oscuro sobre accent claro */
+html:has(#theme-dark:checked) .comparison-toggle input[type="radio"]:checked + label,
+html:has(#theme-dark:checked) .a11y-input:checked + .a11y-theme-btn,
+html:has(#theme-dark:checked) .a11y-input:checked + .a11y-font-btn {
+  color: #1a1816;
+}
+
+/* Story-audio en dark mode (auto) */
+@media (prefers-color-scheme: dark) {
+  html:not(:has(#theme-light:checked)) .story-audio {
+    background: rgba(201, 168, 124, 0.1);
+    border-color: var(--color-border);
+  }
+
+  html:not(:has(#theme-light:checked)) .story-image img:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  html:not(:has(#theme-light:checked)) .comparison-toggle input[type="radio"]:checked + label,
+  html:not(:has(#theme-light:checked)) .a11y-input:checked + .a11y-theme-btn,
+  html:not(:has(#theme-light:checked)) .a11y-input:checked + .a11y-font-btn {
+    color: #1a1816;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* ——— Tablet (< 1024px) ——— */
+@media (max-width: 1024px) {
+  .content {
+    padding: 0 2rem 3rem;
+  }
+
+  .story-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Mobile (< 768px) ——— */
+@media (max-width: 768px) {
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    padding-top: 4rem;
+    justify-content: flex-start;
+  }
+
+  .a11y-controls-top {
+    margin-top: 0;
+  }
+
+  .nav-toggle-input:checked ~ .sidebar {
+    transform: translateX(0);
+  }
+
+  .nav-toggle-input:checked ~ .nav-hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .nav-toggle-input:checked ~ .nav-hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle-input:checked ~ .nav-hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .nav-toggle-input:checked ~ .content::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 0 1.25rem 3rem;
+  }
+
+  .hero {
+    min-height: 60vh;
+    padding: 3rem 1rem;
+  }
+
+  .story-body {
+    grid-template-columns: 1fr;
+  }
+
+  .story {
+    padding: 3rem 0 2rem;
+  }
+
+  .comparison {
+    padding: 1.25rem;
+  }
+}
+
+/* ——— Móvil pequeño (< 480px) ——— */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .story-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .comparison-toggle {
+    flex-direction: column;
+  }
+}
+
+
+.reflexion ul {
+  padding-left: 1.5em;
+}
+.reflexion ul ul {
+  padding-left: 1.5em;
+}

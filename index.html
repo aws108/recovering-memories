@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recovering Memories — Recuperando Recuerdos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ BARRA DE PROGRESO ============ -->
+  <div class="progress-bar" role="progressbar" aria-label="Progreso de lectura"></div>
+
+  <!-- ============ NAVEGACIÓN LATERAL (DESKTOP) / HAMBURGUESA (MOBILE) ============ -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+  <label for="nav-toggle" class="nav-hamburger" aria-label="Abrir menú de navegación">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <nav class="sidebar" aria-label="Navegación por historias">
+
+    <div class="a11y-controls a11y-controls-top">
+      <input type="radio" id="theme-light" name="theme" value="light" class="a11y-input" checked>
+      <label for="theme-light" class="a11y-theme-btn">✦ Claro</label>
+      <input type="radio" id="theme-dark" name="theme" value="dark" class="a11y-input">
+      <label for="theme-dark" class="a11y-theme-btn">☽ Oscuro</label>
+    </div>
+
+    <ul>
+      <li><a href="#intro">Introducción</a></li>
+      <li><a href="#historia-1">El caseta de hierro</a></li>
+      <li><a href="#historia-2">El canalillo</a></li>
+      <li><a href="#historia-3">Camino al colegio</a></li>
+      <li><a href="#historia-4">El pinar</a></li>
+      <li><a href="#historia-5">La palmera</a></li>
+      <li><a href="#historia-6">El pozo</a></li>
+      <li><a href="#reflexion">Reflexión final</a></li>
+    </ul>
+
+    <div class="a11y-controls a11y-controls-bottom">
+      <input type="radio" id="font-sm" name="font-size" value="sm" class="a11y-input">
+      <label for="font-sm" class="a11y-font-btn">A−</label>
+      <input type="radio" id="font-md" name="font-size" value="md" class="a11y-input" checked>
+      <label for="font-md" class="a11y-font-btn">A</label>
+      <input type="radio" id="font-lg" name="font-size" value="lg" class="a11y-input">
+      <label for="font-lg" class="a11y-font-btn">A+</label>
+    </div>
+  </nav>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <main class="content">
+
+    <!-- ——— HERO / TÍTULO ——— -->
+    <header class="hero" id="top">
+      <h1>Recovering Memories</h1>
+      <p class="hero-subtitle">Recuperando la memoria a través de la IA generativa</p>
+      <p class="hero-scroll-hint" aria-hidden="true">↓ Haz scroll para empezar este viaje a través de los recuerdos</p>
+    </header>
+
+    <!-- ——— INTRODUCCIÓN ——— -->
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Breve introducción</h2>
+      <p>
+        Este proyecto nace de la necesidad de preservar recuerdos familiares que nunca pudieron
+        ser fotografiados. A través de entrevistas con familiares, se recogen relatos de vivencias
+        personales vinculadas a lugares concretos de su infancia.
+      </p>
+      <p>
+        Usando varias IA generativas, se consigue transformar esos relatos en imágenes que
+        recrean visualmente escenas que solo existían en la memoria. No son reproducciones exactas
+        del pasado, sino interpretaciones visuales de un testimonio personal.
+      </p>
+      <p>
+        A través de un recorrido de seis anécdotas o relatos, el texto y el audio narrado va introduciendo al espectador en este nuevo mundo, 
+        pudiendo comparar el lugar de aquellas viviencias con el lugar actual.
+      </p>
+      <p>Navega haciendo scroll o salta entre historias usando el menú lateral.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 1 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-1" aria-labelledby="story1-title">
+      <div class="story-header">
+        <h2 id="story1-title">La caseta de hierro</h2>
+        <p class="story-meta">Relatado por Juan Carlos, 57 años· Cornellá de llobregat, años 70</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            Mira, una cosa que me acuerdo muchísimo, estaban arreglando el patio del instituto que había allí en Cornellá, el Francés Maciá y dejaron fuera una caseta de 
+            obra y al lado unos tubos. Y no teníamos otra idea más inteligente que subirnos encima del techo de la caseta a tirarnos como colchonetas a los tubos, tubos de PVC, 
+            ¿sabes?
+          </p>
+          <p>
+            Entonces la imagen esa de un descampadillo al lado del parque, la caseta roja de esa fea de chapa y los tubos al lado y los setos protegiendo el parque. 
+            Eso me lo recordaré siempre porque, además, como tontos, ahí arriba: mira yo salto así, ¡ah! ¡Buah! No nos abrimos la cabeza allí, fue de milagro, de milagro. 
+            Los tubos eran de PVC, pero los negros que se solían hacer para instalación eléctrica. Eran gordos y eran más flexibles y por eso te podías tirar encima de ellos.
+            Y estaban amontonados, además estaban puestos como si fuesen botellas de cava con unos recipientes que los iba controlando, ¿sabes? Metía el tubo, hacía un encaje, 
+            otro tubo, otro encaje, así, entonces estaban como en un cuadrado bien hecho. Bien hecho hasta que llegamos nosotros. A partir de que llegamos nosotros, 
+            aquello fue la marabunta.
+          </p>
+          <p>
+            Pero bueno, eso es lo que más recuerdo, eso es la anécdota, además era verano, sin colegio, todos allí aburridos como ostras y dijimos, mira, pues podemos hacer eso.
+          </p>  
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: La casa de hierro">
+              <source src="audio/recording-23.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/recording-23.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <!-- Columna derecha: imagen IA (con lightbox) -->
+        <div class="story-image">
+          <a href="#lightbox-1" aria-label="Ampliar imagen: Plaza del pueblo recreada por IA">
+            <img
+              src="img/23.png"
+              alt="Recreación por IA de unos niños jugando a saltar en unos tubos junto a una caseta de obra"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de Juan Carlos</p>
+        </div>
+      </div>
+
+      <!-- Comparativa: imagen IA vs foto actual — slider split-view -->
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/img-23.jpeg"
+            alt="Fotografía actual de la plaza la zona de juego recreada."
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/23.png"
+            alt="Recreación por IA de unos niños jugando junto a una caseta de hierro y unos tubos."
+            loading="lazy"
+          >
+          <!-- Divisor visual del slider -->
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <!-- Zonas invisibles para slider por hover/click -->
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-1" name="compare-1" value="ia" checked>
+          <label for="toggle-ia-1">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-1" name="compare-1" value="actual">
+          <label for="toggle-actual-1">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 2 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-2" aria-labelledby="story2-title">
+      <div class="story-header">
+        <h2 id="story2-title">El canalillo</h2>
+        <p class="story-meta">Relatado por Juan Carlos, 57 años· Cornellá de llobregat, años 70</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            La otra que teníamos, que solíamos hacer mucho, era ir a saltar al canalillo. El canalillo pasaba por debajo de las vías del tren y 
+            por debajo de la carretera de Esplugas. Y no estaba cubierto. Y entonces la cuestión era saltar de un lado del canal al otro lado del 
+            canal de la Infanta. Sí. Allí, ¿sabes? Y debajo allí nadie te veía, tú te metías allí y ahí todo valiente: «¡Bua, yo salto más!, ¡yo salto menos!». 
+            Alguno que otro cayó al agua. Después la historia era ir a casa y explicar cómo venías así de mojado. Y oliendo a... ¡imagínate tú!
+          </p>
+          <p>
+            Y entonces la historia era eso, que estabas debajo del puente, debajo de la Renfe, como que muy protegido, muy cubierto allí, y nadie te podía ver. 
+            Y te explayabas, pintabas, o hacías barbaridades, porque habíamos barbaridades. 
+          </p>
+          <p>
+            Lo que más recuerdo es el canal con la otra parte, que es donde empezaba lo que era el talud del túnel. Y entonces era pasar de este lado, que era como 
+            jardines o huertos, al otro lado e ir a saltar. No había otra manera.
+          </p>
+          <p>
+            Es que no había otra manera, o saltabas o no pasabas. Y entonces, cuando llegabas al otro lado, ahí patinabas por el talud, que estaba de hormigón y demás. 
+            Un tobogán. Un tobogán natural de hormigón. Y eso, allí teníamos los refuerzos del túnel y podías subir allí, te escondías, jugabas, hacías de todo.
+          </p>
+          <p>Allí era una pasada.</p>
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: El canalillo">
+              <source src="audio/recording-21.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/recording-21.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <a href="#lightbox-2" aria-label="Ampliar imagen: El canalillo">
+            <img
+              src="img/21.png"
+              alt="Recreación por IA de unos niños jugando junto a un canal de riego de huertos al lado de un talud"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de Juan Carlos</p>
+        </div>
+      </div>
+
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/img-21.jpeg"
+            alt="Fotografía actual por donde discurría el canal de la Infanta"
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/21.png"
+            alt="Recreación por IA de una zona de huertos junto a un canal de riego"
+            loading="lazy"
+          >
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-2" name="compare-2" value="ia" checked>
+          <label for="toggle-ia-2">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-2" name="compare-2" value="actual">
+          <label for="toggle-actual-2">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 3 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-3" aria-labelledby="story3-title">
+      <div class="story-header">
+        <h2 id="story3-title">Camino al colegio</h2>
+        <p class="story-meta">Relatado por Mª Vicenta, 63 años · Cornellá de llobregat, años 70</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            Cuando iba yo al colegio de Torres y bajes, venía de la barriada del cementerio y entonces subía por allí por el cementerio y de allí del cementerio, 
+            quedaba allí una casa que me parece que todavía está... por donde está la tienda de las lápidas, por ahí.
+          </p>
+          <p>
+            Pues entonces iba yo sola, porque mi madre acababa de tener a mi hermano; entonces iba desde ahí de la casa esa que había que salía un perro que se llamaba Paco 
+            y cuando no salía, llegaba antes al colegio porque salía ladrando y a mí me daba miedo y salía corriendo. Entonces, todo desde ahí hasta casi llegar al colegio 
+            era una montaña, todo lleno de tierra, de árboles y de todo, que es lo que hay antes de llegar a la plaza Pallars. O sea, queda desde donde empieza la casa 
+            hasta donde, pasando toda la plaza Pallars y donde ahora está la EOI, ahí ya entonces sí que había ya casas y eso, pero hasta entonces todo tenía que subir 
+            una montaña. No existían las calles que hay ahora, es que no había nada. Todo campo.
+          </p>
+          <p>
+            La imagen que querría recuperar sería pues yo subiendo por ahí por toda esa montaña para poder llegar al colegio con 6 años o 7, 
+            desde la calle Almería hasta el colegio.
+          </p>
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: Camino al colegio">
+              <source src="audio/recording-39.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/recording-39.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <a href="#lightbox-3" aria-label="Ampliar imagen: Camino al colegio, recreado por IA">
+            <img
+              src="img/39.png"
+              alt="Imagen recreada de una niña pequeña yendo al colegio por un campo junta a la pared de un cementerio"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de Mª Vicenta</p>
+        </div>
+      </div>
+
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/img-39.jpg"
+            alt="Fotografía actual del camino al colegio junto al cementerio."
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/39.png"
+            alt="Recreación por IA de un camino junto a la pared del cementerio."
+            loading="lazy"
+          >
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-3" name="compare-3" value="ia" checked>
+          <label for="toggle-ia-3">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-3" name="compare-3" value="actual">
+          <label for="toggle-actual-3">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 4 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-4" aria-labelledby="story4-title">
+      <div class="story-header">
+        <h2 id="story4-title">El pinar</h2>
+        <p class="story-meta">Relatado por Mª Vicenta, 63 años · Cornellá de llobregat, años 70</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            Yo recuerdo que cuando tenía 12 años, donde está ahora el Colegio Antonio Gaudí, que había ahí mucho campo, muchos árboles, pinos y de todo. 
+            Y entonces las familias iban a hacer comida a la leña o yo, por ejemplo, iba con mi padre, mi madre y mis hermanos, íbamos a pasar la tarde allí. 
+            Mi padre, mientras escuchaba el carrusel deportivo y nosotros pues estábamos allí y todos los hombres escuchaban lo mismo. 
+          </p>
+          <p>
+            Y entonces pues pasábamos ahí la tarde. Y ya está. Que tampoco hacíamos mucho... La foto que me gustaría hacer de aquél momento, sería viendo a mi 
+            padre sentado en la hierba con la radio en la oreja y todo lleno de niños y de tal, jugando, saltando, haciendo... Y entonces pues eso, corriendo, saltando. 
+            Había quien hacía columpios entre los árboles. Y bueno, pues esa es la imagen que recuerdo.
+          </p>
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: El pinar">
+              <source src="audio/recording-51.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/recording-51.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <a href="#lightbox-4" aria-label="Ampliar imagen: El pinar">
+            <img
+              src="img/51.png"
+              alt="Recreación por IA de una zona boscosa donde las familias iban a hacer picnic"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de Mª Vicenta</p>
+        </div>
+      </div>
+
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/img-51.jpeg"
+            alt="Fotografía actual de la zona arbolada donde hacían picnic las familias."
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/51.png"
+            alt="Recreación por IA de la zona boscosa donde se hacía picnic"
+            loading="lazy"
+          >
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-4" name="compare-4" value="ia" checked>
+          <label for="toggle-ia-4">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-4" name="compare-4" value="actual">
+          <label for="toggle-actual-4">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+        <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 5 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-5" aria-labelledby="story5-title">
+      <div class="story-header">
+        <h2 id="story5-title">La palmera</h2>
+        <p class="story-meta">Relatado por María, 97 años · Cornellá de llobregat, años 70</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            Ya en los setenta, cogieron unos vecinos y que había pues por aquí tierra porque la calle 
+            solo estaba hecha con hormigón y dejaban por aquí pues un trozo de tierra, unos cuadros de tierra, 
+            como si hubiesen querido hacer unos jardines, pero ahí había tierra, no había nada plantado, y unos vecinos pues cogieron 
+            y se fueron a comprar una palmera, bueno, compraron tres, tres palmeras entre unos vecinos de la calle. 
+          </p>
+          <p>
+            Porque claro, a estas calles les pusieron nombres de plantas o de árboles y a la nuestra pues le tocó la calle Buri. 
+            Y entonces pues compraron una palmera porque un buri es una palmera, y entonces las plantaron y 
+            son tres palmeras que son las que plantaron aquí, que también las plantaron unos vecinos nuestros y pusieron 
+            dos aquí y luego una más para allá, ya en la puerta cuatro, y fue eso, que las plantaron los vecinos.
+          </p>
+          <p>
+            Y pues la foto esa, un vecino plantando que era el del primero tercera, el vecino plantando la palmera 
+            sería la foto, que estaba ya el bloque de enfrente hecho y todo y por aquí había ya algunos coches aparcados, que 
+            esto era ya los setenta y había algún seiscientos y entonces pues sería la del vecino plantando la palmera.
+          </p>
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: La palmera">
+              <source src="audio/a5.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/a5.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <a href="#lightbox-5" aria-label="Ampliar imagen: La palmera">
+            <img
+              src="img/a5.png"
+              alt="Recreación por IA de un hombre plantando una palmera"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de María</p>
+        </div>
+      </div>
+
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/h5.jpeg"
+            alt="Fotografía actual la palmera en el lugar en el que fue plantada."
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/a5.png"
+            alt="Recreación por IA del vecino plantando la palmera"
+            loading="lazy"
+          >
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-5" name="compare-5" value="ia" checked>
+          <label for="toggle-ia-5">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-5" name="compare-5" value="actual">
+          <label for="toggle-actual-5">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ——— HISTORIA 6 ——— -->
+    <!-- ═══════════════════════════════════════════ -->
+    <article class="story" id="historia-6" aria-labelledby="story6-title">
+      <div class="story-header">
+        <h2 id="story6-title">El pozo</h2>
+        <p class="story-meta">Relatado por María, 97 años · Cornellá de llobregat, años 60</p>
+      </div>
+
+      <div class="story-body">
+        <div class="story-text">
+          <p>
+            Pues yo me acuerdo que cuando llegamos del pueblo, de allí de Montefrío, llegamos aquí a San Ildefonso, a Cornellá, 
+            y pues compramos un piso, y el piso no tenía ni agua, ni tenía luz, no tenía nada, nada, nada.
+          </p>
+          <p>
+            Y pues no tenía agua, pero tuvimos la suerte de que aquí abajo había un pozo y en ese pozo pues cogíamos el agua. 
+            Y entonces lo usábamos para lavar las cosas, para lavarnos nosotros, para limpiar, para todo 
+            lo que se podía, porque no, no había más nada.
+          </p>
+          <p>
+            Y la foto pues sería eso, pues yo me acuerdo del pozo ahí en la calle de abajo de casa, 
+            sería todo el campo que había delante, aquí donde la Plaza Europa, que no había nada, 
+            ni bloques, ni nada. Simplemente estaba nuestro bloque, creo que aún no habían construido el bloque de enfrente, 
+            y entonces sería pel pozo con la vista al horizonte casi, pues no había nada, era todo campo. 
+            Era de los pocos bloques que se hicieron porque el piso este lo hicieron en el sesenta y tres o así.
+          </p>
+
+          <div class="story-audio">
+            <p class="audio-label">🎧 Escuchar el relato narrado:</p>
+            <audio controls preload="metadata" aria-label="Audio del relato: El pozo">
+              <source src="audio/a6.mp3" type="audio/mpeg">
+              <p>Tu navegador no soporta el elemento de audio. <a href="audio/a6.mp3">Descarga el audio</a>.</p>
+            </audio>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <a href="#lightbox-6" aria-label="Ampliar imagen: El pozo frente a los edificios">
+            <img
+              src="img/a6.png"
+              alt="Imagen recreada de un pozo frente a bloques de pisos"
+              loading="lazy"
+            >
+          </a>
+          <p class="image-caption">Imagen generada con IA a partir del relato de María</p>
+        </div>
+      </div>
+
+      <div class="comparison" aria-label="Comparación entre la imagen generada por IA y la fotografía actual del lugar">
+        <h3>Pasado y presente</h3>
+        <p class="comparison-instructions">Desliza el ratón sobre la imagen para mover el divisor, o usa los botones.</p>
+
+        <div class="comparison-images">
+          <img
+            class="img-actual"
+            src="img/h6.jpeg" 
+            alt="Fotografía actual de la plaza y lugar donde estaba el pozo."
+            loading="lazy"
+          >
+          <img
+            class="img-ia"
+            src="img/a6.png"
+            alt="Recreación por IA del lugar relatado."
+            loading="lazy"
+          >
+          <div class="slide-divider" aria-hidden="true"><span>◀ ▶</span></div>
+          <div class="slide-zones" aria-hidden="true">
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+            <div class="slide-zone"></div>
+          </div>
+        </div>
+
+        <div class="slide-labels" aria-hidden="true">
+          <span>◀ Recuerdo (IA)</span>
+          <span>Foto actual ▶</span>
+        </div>
+
+        <fieldset class="comparison-toggle" aria-label="Selector de imagen comparativa">
+          <legend class="sr-only">Seleccionar vista</legend>
+          <input type="radio" id="toggle-ia-6" name="compare-6" value="ia" checked>
+          <label for="toggle-ia-6">Recuerdo (IA)</label>
+          <input type="radio" id="toggle-actual-6" name="compare-6" value="actual">
+          <label for="toggle-actual-6">Foto actual</label>
+        </fieldset>
+      </div>
+
+    </article>
+
+    <!-- ——— MAKING-OF ——— -->
+    <section class="reflexion" id="reflexion" aria-labelledby="reflexion-title">
+      <h2 id="reflexion-title">Making-of</h2>
+
+      <h3>El papel de la IA en este proyecto</h3>
+      <p>
+        La IA juega un papel primordial. Se encarga de proporcionar el contenido de la página que estás visitando. 
+        A través de Gemini, Chat Gpt y Claude se generan los diferentes materiales para hacer de esta web un lugar 
+        acogedor en el que navegar a través del tiempo por los diferentes recuerdos de las personas entrevistadas.
+      </p>
+      <p>
+        Las imágenes que ve, por lo tanto, no son imágenes reales, son ficciones creadas con Chat gpt a partir de la narración y 
+        fotografías antiguas del lugar que dan contexto a la IA.
+        Así pues, la IA ayuda a reconstruir el recuerdo para que quede imborrable y dota a la imagen de un aura que 
+        evoca a cómo el ser humano almacena los recuerdos que se van difuminando a lo largo del tiempo.
+      </p>
+
+      <h3>El audio narrado</h3>
+      <p>
+        Las voces que acompañan cada relato fueron generadas con herramientas de IA como es Google AI studio, a partir de grabaciones reales de los protagonistas.
+        Las dos últimas generaciones de audio fueron creadas con ElevenLabs  a causa de restricciones de la cuenta de google de la universidad. 
+        La grabación original se transcribe gracias a Gemini y el texto extraído se le proporciona a la IA de Google, en donde, a través de una serie de parámetros, 
+        se genera una voz lo suficientemente humana para narrar la misma historia que acompaña a la imágen.
+      </p>
+
+      <h3>Proceso de creación</h3>
+      <p>
+        Cada historia siguió el mismo flujo: 
+        <ul>
+          <li>Entrevista personal</li>
+          <li>Transcripción del relato</li>
+          <li>Generación de contenidos con IA
+            <ul>
+              <li>Generación de audios con IA</li>
+              <li>Generación de imagenes con IA</li>
+            </ul>
+          </li>
+          <li>Viaje al lugar de la narración para hacer fotografías reales</li>
+          <li>Creación de la web con IA</li>
+      </ul>
+      </p>
+      <p>Para este proceso también se ha hecho uso de la inteligencia humana. Sin nosotros no se generarían los relatos o los prompts, unido a su refinamiento y sin los conocimientos básicos 
+      de accesibilidad y contraste tampoco sería posible esta web. </p>
+    </section>
+
+    <!-- ——— FOOTER ——— -->
+    <footer class="site-footer">
+      <p>Recovering Memories — Proyecto de IA Generativa</p>
+      <p>Sergio Lizana García · UOC · Curso 2026-2027</p>
+      <p><a href="#top">Volver al inicio ↑</a></p>
+    </footer>
+
+  </main>
+
+  <!-- ============ LIGHTBOXES (fuera de .content para evitar conflicto con transform) ============ -->
+  <div class="lightbox" id="lightbox-1" role="dialog" aria-label="Imagen ampliada: La caseta de hierro">
+    <a href="#historia-1" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/23.png"
+      alt="Recreación por IA de la caseta de hierro en los años 70 — vista ampliada."
+    >
+  </div>
+
+  <div class="lightbox" id="lightbox-2" role="dialog" aria-label="Imagen ampliada: El canalillo">
+    <a href="#historia-2" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/21.png"
+      alt="Recreación por IA del canalillo en los años 70 — vista ampliada."
+    >
+  </div>
+
+  <div class="lightbox" id="lightbox-3" role="dialog" aria-label="Imagen ampliada: Camino al colegio">
+    <a href="#historia-3" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/39.png"
+      alt="Recreación por IA del camino al colegio en los años 70 — vista ampliada."
+    >
+  </div>
+
+  <div class="lightbox" id="lightbox-4" role="dialog" aria-label="Imagen ampliada: El pinar">
+    <a href="#historia-4" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/51.png"
+      alt="Recreación por IA del pinar cerca del colegio en los años 70 — vista ampliada."
+    >
+  </div>
+
+  <div class="lightbox" id="lightbox-5" role="dialog" aria-label="Imagen ampliada: La palmera">
+    <a href="#historia-5" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/a5.png"
+      alt="Recreación por IA de la palmera plantada por un vecino — vista ampliada."
+    >
+  </div>
+
+  <div class="lightbox" id="lightbox-6" role="dialog" aria-label="Imagen ampliada: El pozo">
+    <a href="#historia-6" class="lightbox-close" aria-label="Cerrar imagen ampliada">✕</a>
+    <img
+      src="img/a6.png"
+      alt="Recreación por IA del pozo del que los vecinos recogían agua — vista ampliada."
+    >
+  </div>
+
+</body>
+</html>
